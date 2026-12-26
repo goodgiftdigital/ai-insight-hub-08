@@ -57,6 +57,13 @@
       "when": 1795013422706,
       "tag": "0007_public_plan_prices",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798295569797,
+      "tag": "0008_platform_currency_and_seasonal_preferences",
+      "breakpoints": true
     }
   ]
 }

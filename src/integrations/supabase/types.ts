@@ -1007,6 +1007,31 @@ export type Database = {
         }
         Relationships: []
       }
+      platform_preferences: {
+        Row: {
+          christmas_theme_enabled: boolean
+          default_currency: string
+          id: boolean
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          christmas_theme_enabled?: boolean
+          default_currency?: string
+          id?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          christmas_theme_enabled?: boolean
+          default_currency?: string
+          id?: boolean
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       platform_settings: {
         Row: {
           description: string | null
@@ -1140,6 +1165,7 @@ export type Database = {
           business_name: string | null
           created_at: string
           currency: string
+          currency_is_custom: boolean
           full_name: string | null
           gender: string | null
           id: string
@@ -1158,6 +1184,7 @@ export type Database = {
           business_name?: string | null
           created_at?: string
           currency?: string
+          currency_is_custom?: boolean
           full_name?: string | null
           gender?: string | null
           id: string
@@ -1175,6 +1202,7 @@ export type Database = {
           business_name?: string | null
           created_at?: string
           currency?: string
+          currency_is_custom?: boolean
           full_name?: string | null
           gender?: string | null
           id?: string
