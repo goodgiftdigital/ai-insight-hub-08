@@ -8,9 +8,11 @@ export const Route = createFileRoute("/faq")({
   head: () => ({
     meta: [
       { title: "FAQ — Track Sales AI" },
-      { name: "description", content: "Answers to common questions about Track Sales AI: free trial, pricing, billing, security, and how the app works." },
+      { name: "description", content: "Answers to common questions about Track Sales AI pricing, billing, security, and how the app works." },
       { property: "og:title", content: "Frequently Asked Questions — Track Sales AI" },
-      { property: "og:description", content: "Free trial, pricing, security, and how Track Sales AI helps small businesses grow." },
+      { property: "og:description", content: "Pricing, security, and how Track Sales AI helps small businesses grow." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: FaqPage,
@@ -18,12 +20,12 @@ export const Route = createFileRoute("/faq")({
 
 const faqs = [
   {
-    q: "Is there really a free trial?",
-    a: "Yes. Every new account gets a full 1-month free trial with access to every feature — no card required. After the trial ends, you choose a plan that fits your business.",
+    q: "Is there a free trial for new accounts?",
+    a: "No. New accounts need an active paid subscription to use the platform. Accounts that already had a trial before this change keep their remaining trial time.",
   },
   {
-    q: "What happens after my free trial ends?",
-    a: "Your account stays, but premium features pause until you subscribe to a paid plan. You can pick monthly, 2-month, or yearly billing on the Pricing page.",
+    q: "How can I pay for a subscription?",
+    a: "Choose a plan on the Subscription page and pay by bank transfer, or fund your Wallet and pay from its balance. Wallet payments activate immediately.",
   },
   {
     q: "How is the price calculated?",
@@ -68,7 +70,7 @@ function FaqPage() {
             </div>
             <h1 className="text-4xl font-bold tracking-tight md:text-5xl">Frequently asked questions</h1>
             <p className="mt-4 text-lg text-muted-foreground">
-              Everything you need to know about pricing, your free trial, and using Track Sales AI.
+              Everything you need to know about pricing, subscriptions, and using Track Sales AI.
             </p>
           </div>
 

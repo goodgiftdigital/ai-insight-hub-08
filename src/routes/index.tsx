@@ -33,7 +33,9 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Run your hustle with clarity. Track Sales AI helps small businesses manage customers, products, stock and sales with AI-powered insights. Book a demo today." },
       { property: "og:title", content: "Track Sales AI — AI CRM & Sales Tracker" },
       { property: "og:description", content: "AI-powered CRM for small business. Manage customers, stock and sales in one simple app." },
+      { property: "og:type", content: "website" },
       { property: "og:image", content: "/og-image.png" },
+      { name: "twitter:card", content: "summary_large_image" },
       { rel: "canonical", href: "https://tracksalesai.com/" } as never,
     ],
     links: [{ rel: "canonical", href: "https://tracksalesai.com/" }],
@@ -148,13 +150,10 @@ function Landing() {
                   how TracksalesAI helps your business growth and expansion.
                 </li>
                 <li>
-                  You sign up and <strong className="text-foreground">start your 1-month free trial</strong> —
-                  no card required. You get full access to every feature for the whole month.
-                </li>
-                <li>
-                  After the free trial, you choose a plan that fits your business on the{" "}
+                  Create your account and choose a subscription plan on the{" "}
                   <Link to="/pricing" className="font-medium text-primary hover:underline">Pricing page</Link>.
                 </li>
+                <li>Complete payment by bank transfer or from your wallet to activate access.</li>
                 <li>
                   You keep using TracksalesAI to grow your business.
                 </li>

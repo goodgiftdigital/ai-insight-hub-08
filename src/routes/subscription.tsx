@@ -18,6 +18,16 @@ import { cn } from "@/lib/utils";
 
 
 export const Route = createFileRoute("/subscription")({
+  head: () => ({
+    meta: [
+      { title: "Subscription — Track Sales AI" },
+      { name: "description", content: "Choose a subscription plan, submit payment, and manage your Track Sales AI access." },
+      { property: "og:title", content: "Subscription — Track Sales AI" },
+      { property: "og:description", content: "Choose a plan and activate or renew your Track Sales AI access." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: () => (<AppShell><Subscription /></AppShell>),
 });
 
@@ -122,17 +132,17 @@ function Subscription() {
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
         <h1 className="flex items-center gap-2 text-2xl font-bold"><CreditCard className="h-6 w-6" /> Subscription</h1>
-        <p className="text-sm text-muted-foreground">Every new account gets a free 1-month trial. After that, keep your access active by paying the monthly fee set by the admin.</p>
+        <p className="text-sm text-muted-foreground">Choose a plan to activate or renew access. Prices are set by the admin and update automatically.</p>
       </div>
 
       {isOnFreeTrial && trialEndsAt && (
         <Card className="border-primary/40 bg-primary/5">
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">Free trial
+            <CardTitle className="flex items-center gap-2">Existing trial
               <Badge>Active</Badge>
             </CardTitle>
             <CardDescription>
-              You're on the free 1-month trial. Trial ends {formatDate(new Date(trialEndsAt), "PPP")} ({Math.max(0, Math.ceil((new Date(trialEndsAt).getTime() - Date.now()) / 86400000))} days left). Pay below to continue without interruption.
+              Your existing trial ends {formatDate(new Date(trialEndsAt), "PPP")} ({Math.max(0, Math.ceil((new Date(trialEndsAt).getTime() - Date.now()) / 86400000))} days left). Subscribe below to continue without interruption.
             </CardDescription>
           </CardHeader>
         </Card>

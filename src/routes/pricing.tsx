@@ -10,9 +10,11 @@ export const Route = createFileRoute("/pricing")({
   head: () => ({
     meta: [
       { title: "Pricing — Track Sales AI" },
-      { name: "description", content: "Simple, transparent pricing. Start with a 1-month free trial, then choose monthly, 2-month, or yearly billing." },
+      { name: "description", content: "Simple, transparent subscription pricing. Choose monthly, 2-month, or annual billing." },
       { property: "og:title", content: "Pricing — Track Sales AI" },
-      { property: "og:description", content: "Start free for 1 month. Then choose the plan that fits your hustle." },
+      { property: "og:description", content: "Choose the Track Sales AI subscription plan that fits your hustle." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: PricingPage,
@@ -69,17 +71,6 @@ function PricingPage() {
 
   const plans = [
     {
-      key: "trial",
-      name: "Free Trial",
-      tagline: "Everything unlocked for 1 full month",
-      priceUsd: 0,
-      priceNgn: 0,
-      period: "1 month free",
-      cta: "Start free trial",
-      highlight: false,
-      badge: "No card required",
-    },
-    {
       key: "monthly",
       name: "Monthly",
       tagline: "Flexible, pay as you go",
@@ -123,11 +114,10 @@ function PricingPage() {
             <Sparkles className="h-3 w-3" /> Simple pricing
           </div>
           <h1 className="text-4xl font-bold tracking-tight md:text-5xl">
-            Start free. Grow on your terms.
+            Choose a plan. Grow on your terms.
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Every new account gets a <strong>1-month free trial</strong> with full access. After that,
-            pick the plan that fits your business. Prices are set by the admin and update automatically.
+            Select a subscription plan to activate access. Prices are set by the admin and update automatically.
           </p>
         </div>
 
@@ -150,7 +140,7 @@ function PricingPage() {
           )}
         </div>
 
-        <div className="mx-auto mt-8 grid max-w-6xl gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto mt-8 grid max-w-6xl gap-5 md:grid-cols-2 lg:grid-cols-3">
           {plans.map((p) => (
             <div
               key={p.key}
@@ -174,7 +164,7 @@ function PricingPage() {
               <p className="mt-1 text-sm text-muted-foreground">{p.tagline}</p>
 
               <div className="mt-5">
-                {p.key !== "trial" && !ps ? (
+                {!ps ? (
                   <div className="h-10 w-28 animate-pulse rounded-md bg-muted" />
                 ) : p.priceNgn === 0 ? (
                   <div className="text-4xl font-bold">Free</div>

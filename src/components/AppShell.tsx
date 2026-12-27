@@ -51,6 +51,7 @@ import { NotificationBell } from "@/components/NotificationBell";
 import { GlobalSearch } from "@/components/GlobalSearch";
 import { RecoverySetupPrompt } from "@/components/RecoverySetupPrompt";
 import { cn } from "@/lib/utils";
+import { isSubscriptionExemptPath } from "@/lib/subscription-access";
 import { useOnlineUsers } from "@/hooks/useOnlineUsers";
 import logo from "@/assets/logo.png";
 
@@ -353,9 +354,8 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { isActive, loading: subLoading } = useSubscription();
   const { isStaff, canUseFeature } = useAccess();
   const { isEnabled, loading: flagsLoading } = usePlatformSettings();
-  const allowedWhenLocked = new Set(["/subscription", "/settings", "/help", "/tax", "/support-inbox"]);
   const accessReady = !loading && !adminLoading && !subLoading;
-  const locked = accessReady && !isAdmin && !isStaff && !isActive && !allowedWhenLocked.has(location.pathname);
+  const locked = accessReady && !isAdmin && !isStaff && !isActive && !isSubscriptionExemptPath(location.pathname);
   const routeKey = ROUTE_FEATURE_KEYS[location.pathname] ?? null;
   const featureBlocked =
     !flagsLoading &&

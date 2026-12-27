@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
+import { getLegacyTrialEndsAt, isLegacyTrialActive } from "@/lib/subscription-access";
 
 interface StaffMembership {
   id: string;
@@ -109,11 +110,9 @@ export function AccessProvider({ children }: { children: ReactNode }) {
     const paidActive =
       subscriptionStatus === "active" && !!activeUntil && new Date(activeUntil) > new Date();
 
-    // Free 1-month trial: 30 days from owner's account creation.
-    const trialEndsAt = ownerCreatedAt
-      ? new Date(new Date(ownerCreatedAt).getTime() + 30 * 24 * 60 * 60 * 1000).toISOString()
-      : null;
-    const trialActive = !paidActive && !!trialEndsAt && new Date(trialEndsAt) > new Date();
+    // Accounts created before the launch cutoff keep their original 30-day trial.
+    const trialEndsAt = getLegacyTrialEndsAt(ownerCreatedAt);
+    const trialActive = !paidActive && isLegacyTrialActive(ownerCreatedAt);
     const isSubscriptionActive = paidActive || trialActive;
 
     const isStaff = !!staffMembership;
