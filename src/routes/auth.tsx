@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { RecoverWithSecurityAnswers } from "@/components/SecurityAnswers";
+import { contactNumberSchema } from "@/lib/contact-validation";
 import {
   Select,
   SelectContent,
@@ -36,6 +37,7 @@ const signInSchema = z.object({
 const signUpSchema = signInSchema.extend({
   fullName: z.string().trim().min(1, { message: "Name is required" }).max(100),
   businessName: z.string().trim().min(1, { message: "Business name is required" }).max(100),
+  phone: contactNumberSchema,
   gender: z.enum(["male", "female", "other", "prefer_not"], {
     message: "Please select an option",
   }),
@@ -92,6 +94,7 @@ function AuthPage() {
       password: fd.get("password"),
       fullName: fd.get("fullName"),
       businessName: fd.get("businessName"),
+      phone: fd.get("phone"),
       gender,
       industry,
     });
@@ -108,6 +111,7 @@ function AuthPage() {
         data: {
           full_name: parsed.data.fullName,
           business_name: parsed.data.businessName,
+          phone: parsed.data.phone,
           gender: parsed.data.gender,
           industry: parsed.data.industry,
         },
@@ -189,6 +193,20 @@ function AuthPage() {
                 <div className="space-y-2">
                   <Label htmlFor="signup-business">Business name</Label>
                   <Input id="signup-business" name="businessName" required maxLength={100} placeholder="Jane's Bakery" />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="signup-phone">Contact number</Label>
+                  <Input
+                    id="signup-phone"
+                    name="phone"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    required
+                    maxLength={30}
+                    placeholder="+234 801 234 5678"
+                  />
+                  <p className="text-xs text-muted-foreground">Use 7 to 15 digits, with an optional country code.</p>
                 </div>
                 <div className="space-y-2">
                   <Label>Industry</Label>

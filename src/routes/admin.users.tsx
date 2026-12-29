@@ -41,6 +41,7 @@ interface Row {
   id: string;
   full_name: string | null;
   business_name: string | null;
+  phone: string | null;
   avatar_url: string | null;
   industry: string | null;
   gender: string | null;
@@ -125,7 +126,7 @@ function AdminUsers() {
       { data: expenses },
       { data: visits },
     ] = await Promise.all([
-      supabase.from("profiles").select("id, full_name, business_name, avatar_url, industry, gender, currency, created_at"),
+      supabase.from("profiles").select("id, full_name, business_name, phone, avatar_url, industry, gender, currency, created_at"),
       supabase.from("user_roles").select("user_id, role"),
       supabase.from("subscriptions").select("user_id, plan, status, active_until"),
       supabase.from("customers").select("user_id"),
@@ -209,7 +210,7 @@ function AdminUsers() {
         }
         if (!search.trim()) return true;
         const q = search.toLowerCase();
-        return [u.full_name, u.business_name, u.industry, u.role, u.plan]
+        return [u.full_name, u.business_name, u.phone, u.industry, u.role, u.plan]
           .filter(Boolean)
           .some((v) => String(v).toLowerCase().includes(q));
       }),
@@ -263,7 +264,7 @@ function AdminUsers() {
           <div className="relative flex-1">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search name, business, industry, plan…"
+              placeholder="Search name, business, contact, industry, plan…"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-8"
@@ -308,6 +309,9 @@ function AdminUsers() {
                       <div className="truncate font-semibold">{u.business_name ?? u.full_name ?? "Unnamed"}</div>
                       <div className="truncate text-xs text-muted-foreground">
                         {u.full_name ?? "—"}{u.industry ? ` · ${u.industry}` : ""}
+                      </div>
+                      <div className="truncate text-xs text-muted-foreground">
+                        Contact: {u.phone ?? "Not provided"}
                       </div>
                     </div>
                     <Badge variant="outline" className={`shrink-0 border ${planTone(u.sub_status)}`}>
@@ -391,6 +395,7 @@ function AdminUsers() {
                   ["Role", detail.role],
                   ["Plan", detail.plan ?? "—"],
                   ["Status", detail.sub_status ?? "no plan"],
+                  ["Contact number", detail.phone ?? "Not provided"],
                   ["Renews / ends", detail.active_until ? new Date(detail.active_until).toLocaleDateString() : "—"],
                   ["Industry", detail.industry ?? "—"],
                   ["Currency", detail.currency ?? "NGN"],

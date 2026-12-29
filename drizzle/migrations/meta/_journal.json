@@ -64,6 +64,13 @@
       "when": 1798295569797,
       "tag": "0008_platform_currency_and_seasonal_preferences",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798547927817,
+      "tag": "0009_save_signup_contact_number",
+      "breakpoints": true
     }
   ]
 }
