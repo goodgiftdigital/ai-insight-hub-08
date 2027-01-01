@@ -34,6 +34,7 @@ import {
   Target,
   BellRing,
   Wallet,
+  Share2,
   type LucideIcon,
 
 } from "lucide-react";
@@ -113,6 +114,7 @@ const NAV_CATEGORIES: readonly NavCategory[] = [
       { to: "/messages", label: "Messages", icon: SendIcon, key: "messages" },
       { to: "/community", label: "Community", icon: Users2, key: "community" },
       { to: "/connect", label: "Connect", icon: Globe2, key: "connect" },
+      { to: "/social", label: "Social", icon: Share2, key: null },
       { to: "/team", label: "Team", icon: UserCog, key: "team" },
     ],
   },
@@ -187,6 +189,7 @@ function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
     "/salary",
     "/community",
     "/connect",
+    "/social",
     "/messages",
   ]);
 

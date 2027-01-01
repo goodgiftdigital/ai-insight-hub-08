@@ -51,7 +51,7 @@ function AdminSocialLinks() {
         <div>
           <h1 className="text-2xl font-bold">Social media links</h1>
           <p className="text-sm text-muted-foreground">
-            Add the URLs of your social profiles. Any link you turn on will appear in the landing page footer with its real brand icon.
+            Add the URLs of your social profiles. Enabled links appear in the landing page footer and on the Social page in the logged-in menu.
           </p>
         </div>
 

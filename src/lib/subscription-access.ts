@@ -8,6 +8,7 @@ const SUBSCRIPTION_EXEMPT_PATHS = new Set([
   "/tax",
   "/support-inbox",
   "/wallet",
+  "/social",
 ]);
 
 export function getLegacyTrialEndsAt(createdAt: string | null): string | null {

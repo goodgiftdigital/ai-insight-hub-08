@@ -39,6 +39,7 @@ import { Route as SalaryRouteImport } from './routes/salary'
 import { Route as SalesRouteImport } from './routes/sales'
 import { Route as SavingsRouteImport } from './routes/savings'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SocialRouteImport } from './routes/social'
 import { Route as SubscriptionRouteImport } from './routes/subscription'
 import { Route as SuppliersRouteImport } from './routes/suppliers'
 import { Route as SupportInboxRouteImport } from './routes/support-inbox'
@@ -224,6 +225,11 @@ const SavingsRoute = SavingsRouteImport.update({
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SocialRoute = SocialRouteImport.update({
+  id: '/social',
+  path: '/social',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SubscriptionRoute = SubscriptionRouteImport.update({
@@ -441,6 +447,7 @@ export interface FileRoutesByFullPath {
   '/sales': typeof SalesRoute
   '/savings': typeof SavingsRoute
   '/settings': typeof SettingsRoute
+  '/social': typeof SocialRoute
   '/subscription': typeof SubscriptionRoute
   '/suppliers': typeof SuppliersRoute
   '/support-inbox': typeof SupportInboxRoute
@@ -509,6 +516,7 @@ export interface FileRoutesByTo {
   '/sales': typeof SalesRoute
   '/savings': typeof SavingsRoute
   '/settings': typeof SettingsRoute
+  '/social': typeof SocialRoute
   '/subscription': typeof SubscriptionRoute
   '/suppliers': typeof SuppliersRoute
   '/support-inbox': typeof SupportInboxRoute
@@ -578,6 +586,7 @@ export interface FileRoutesById {
   '/sales': typeof SalesRoute
   '/savings': typeof SavingsRoute
   '/settings': typeof SettingsRoute
+  '/social': typeof SocialRoute
   '/subscription': typeof SubscriptionRoute
   '/suppliers': typeof SuppliersRoute
   '/support-inbox': typeof SupportInboxRoute
@@ -648,6 +657,7 @@ export interface FileRouteTypes {
     | '/sales'
     | '/savings'
     | '/settings'
+    | '/social'
     | '/subscription'
     | '/suppliers'
     | '/support-inbox'
@@ -716,6 +726,7 @@ export interface FileRouteTypes {
     | '/sales'
     | '/savings'
     | '/settings'
+    | '/social'
     | '/subscription'
     | '/suppliers'
     | '/support-inbox'
@@ -784,6 +795,7 @@ export interface FileRouteTypes {
     | '/sales'
     | '/savings'
     | '/settings'
+    | '/social'
     | '/subscription'
     | '/suppliers'
     | '/support-inbox'
@@ -853,6 +865,7 @@ export interface RootRouteChildren {
   SalesRoute: typeof SalesRoute
   SavingsRoute: typeof SavingsRoute
   SettingsRoute: typeof SettingsRoute
+  SocialRoute: typeof SocialRoute
   SubscriptionRoute: typeof SubscriptionRoute
   SuppliersRoute: typeof SuppliersRoute
   SupportInboxRoute: typeof SupportInboxRoute
@@ -1083,6 +1096,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/social': {
+      id: '/social'
+      path: '/social'
+      fullPath: '/social'
+      preLoaderRoute: typeof SocialRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/subscription': {
@@ -1423,6 +1443,7 @@ const rootRouteChildren: RootRouteChildren = {
   SalesRoute: SalesRoute,
   SavingsRoute: SavingsRoute,
   SettingsRoute: SettingsRoute,
+  SocialRoute: SocialRoute,
   SubscriptionRoute: SubscriptionRoute,
   SuppliersRoute: SuppliersRoute,
   SupportInboxRoute: SupportInboxRoute,

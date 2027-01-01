@@ -24,6 +24,7 @@ describe("subscription access policy", () => {
 
   it("lets unpaid users reach Wallet while keeping other paid routes locked", () => {
     expect(isSubscriptionExemptPath("/wallet")).toBe(true);
+    expect(isSubscriptionExemptPath("/social")).toBe(true);
     expect(isSubscriptionExemptPath("/sales")).toBe(false);
   });
 });
